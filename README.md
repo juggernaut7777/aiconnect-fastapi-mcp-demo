@@ -1,5 +1,7 @@
 # Amara's Pantry: TensorPass AI Connect with a Python MCP server
 
+[![CI](https://github.com/juggernaut7777/aiconnect-fastapi-mcp-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/juggernaut7777/aiconnect-fastapi-mcp-demo/actions/workflows/ci.yml)
+
 A demo storefront for a fictional Lagos pantry shop. Visitors ask the shop assistant about prices, stock, delivery and orders; the answers run on the visitor's own AI account through [TensorPass AI Connect](https://github.com/tensorpass/aiconnect), and the shop's tools are served by a **Python MCP server written directly in FastAPI** — no Node server needed.
 
 The AI Connect examples in the SDK run their MCP servers in Node or TypeScript. This repo is the Python counterpart: a headless FastAPI app that serves the storefront, the MCP endpoint, the Server Card and the AI Catalog from one process, so a Python team can add AI Connect to a site without introducing a second runtime.
