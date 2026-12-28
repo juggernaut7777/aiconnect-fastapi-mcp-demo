@@ -93,7 +93,7 @@ Set `ALLOWED_ORIGIN=https://that-site.example` so the browser may read the tools
 
 ```bash
 pip install -r requirements-dev.txt
-pytest
+python -m pytest
 ```
 
 The interop test starts the FastAPI app with uvicorn and reads its tools with the published SDK, the same `McpToolSource` the chat uses. It needs Node.js 26+:
