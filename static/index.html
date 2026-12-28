@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amara's Pantry — Lagos spices, honey and pantry staples, with an AI shop assistant</title>
+    <meta
+      name="description"
+      content="A demo storefront with a TensorPass AI Connect chat backed by a Python FastAPI MCP server. Visitors ask about stock, prices and delivery on their own AI account."
+    />
+    <link rel="mcp" href="/mcp/server-card" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"__SITE_KEY_ATTR__
+      defer
+    ></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Amara's Pantry home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>
+          <strong>Amara's Pantry</strong>
+          <small>Lagos &middot; nationwide delivery</small>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#products">Shop</a>
+        <a href="#assistant">AI assistant</a>
+        <a href="#chat" class="nav-cta">Ask Amara</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Demo storefront &middot; TensorPass AI Connect</p>
+          <h1>Real spices, honey and pantry staples from Lagos.</h1>
+          <p class="lead">
+            Ask our shop assistant about prices, stock and delivery across Nigeria. Each answer runs on
+            <strong>your own AI account</strong> through TensorPass AI Connect, and the shop's tools run on this
+            site's Python MCP server.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#chat">Chat with the shop</a>
+            <a class="button ghost" href="#products">Browse today's shelf</a>
+          </div>
+          <ul class="trust-list">
+            <li>No AI provider key stored on this site</li>
+            <li>Delivery quotes for Lagos, Abuja, Port Harcourt and beyond</li>
+            <li>Callback requests saved straight to the shop's database</li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="What the assistant can do">
+          <h2>Try asking</h2>
+          <ul>
+            <li>&ldquo;What do you sell under &#8358;5,000?&rdquo;</li>
+            <li>&ldquo;How much is delivery to Abuja?&rdquo;</li>
+            <li>&ldquo;Is the wildflower honey in stock?&rdquo;</li>
+            <li>&ldquo;Where is order AP-1001?&rdquo;</li>
+            <li>&ldquo;Please have someone call me about a bulk order.&rdquo;</li>
+          </ul>
+          <p class="hero-card-note">
+            Open the <a href="#chat">chat</a> with AI Wallet installed, or sign in with TensorPass / OpenRouter
+            from the chat window.
+          </p>
+        </aside>
+      </section>
+
+      <section id="products" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Today's shelf</p>
+            <h2>Pantry favourites</h2>
+          </div>
+          <p class="section-note">
+            The same catalog the AI assistant reads through its <code>search_products</code> MCP tool.
+          </p>
+        </div>
+        <div id="product-grid" class="product-grid" aria-live="polite">
+          <p class="loading">Loading today's shelf&hellip;</p>
+        </div>
+      </section>
+
+      <section id="assistant" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How the assistant works</p>
+            <h2>Tools on the server, answers on the visitor's account</h2>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">01</span>
+            <h3>Ask about the catalog</h3>
+            <p>
+              <code>search_products</code> filters the SQLite catalog by words, category and maximum price, and
+              returns stock levels and naira prices.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">02</span>
+            <h3>Quote delivery instantly</h3>
+            <p>
+              <code>check_delivery</code> matches a city or area to a delivery zone, gives the fee and ETA, and
+              applies free Lagos delivery on orders of &#8358;25,000 or more.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">03</span>
+            <h3>Capture callbacks</h3>
+            <p>
+              <code>create_lead</code> saves the visitor's name, contact and interest to the leads table with a
+              reference, so the shop team can follow up.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">04</span>
+            <h3>Look up orders</h3>
+            <p>
+              <code>get_order_status</code> reads an order reference such as <code>AP-1001</code> and returns
+              its stage and summary.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chat" class="section chat-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">AI shop assistant</p>
+            <h2>Ask Amara's Pantry</h2>
+          </div>
+          <p class="section-note">
+            The chat calls this server's MCP tools at <code>/mcp</code> and sends the conversation to the AI account
+            connected in your wallet.
+          </p>
+        </div>
+        <div class="chat-frame">
+          <aiconnect-chat
+            variant="inline"
+            mcp="/mcp"
+            heading="Amara's Pantry assistant"
+            credit
+            system="You are Amara, the shop assistant for Amara's Pantry in Lagos. Use search_products for any question about what the shop sells, prices or stock, check_delivery for delivery fees and times, and get_order_status for an order reference. Before calling create_lead, make sure you have the visitor's name, a phone number or email address, and what they want. Never invent prices, stock levels, delivery fees or order statuses. Answer warmly and concisely in the visitor's language."
+            suggestions='["What do you sell under ₦5,000?", "How much is delivery to Abuja?", "Where is order AP-1001?"]'
+            tool-labels='{"search_products": "Checking the shelves", "check_delivery": "Checking delivery", "get_order_status": "Looking up the order", "create_lead": "Saving your callback request"}'
+          ></aiconnect-chat>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Amara's Pantry</strong> is a demo storefront for
+        <a href="https://github.com/tensorpass/aiconnect">TensorPass AI Connect</a>. Products, orders and leads
+        are sample data; orders are not fulfilled.
+      </p>
+      <p>
+        <a href="/mcp/server-card">MCP server card</a> &middot;
+        <a href="/.well-known/ai-catalog.json">AI catalog</a> &middot;
+        <a href="/healthz">Health</a>
+      </p>
+    </footer>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

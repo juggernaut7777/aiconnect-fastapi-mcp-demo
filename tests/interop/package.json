@@ -1,0 +1,14 @@
+{
+  "name": "aiconnect-fastapi-mcp-demo-interop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Calls the Python MCP server with the published @tensorpass/aiconnect SDK over real HTTP.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test mcp-interop.test.mjs"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect": "^0.1.27"
+  }
+}
